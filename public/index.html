@@ -7,6 +7,7 @@
     <meta name="description" content="ASCII Art API." />
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
   </head>
   <body>
     <header>
@@ -24,11 +25,10 @@
       <pre>curl -sf "https://&lt;this-host&gt;/api/v2/ascii?text=ASCII+art"
 curl -sf "https://&lt;this-host&gt;/api/v2/ascii?text=Example+text&amp;font=ANSI+Shadow"</pre>
 
-      <h2>Fonts</h2>
-      <p>
-        The available fonts are listed at <a href="/api/v2/fonts"><code>/api/v2/fonts</code></a>.
-        Unknown fonts fall back to <code>Standard</code>.
-      </p>
+      <h2>Have some fun...</h2>
+      <input id="text" type="text" placeholder="Type something to preview it in every font..." autocomplete="off" autofocus />
+      <p>The font list is also available as JSON at <a href="/api/v2/fonts"><code>/api/v2/fonts</code></a>. Unknown fonts fall back to <code>Standard</code>.</p>
+      <div id="fonts"></div>
     </main>
   </body>
 </html>
