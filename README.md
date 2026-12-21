@@ -62,3 +62,10 @@ The list of _available fonts_
 ## License
 
 **asciified** is an open-source and free software released under the [GNU GPL v3](https://github.com/thelicato/asciified/blob/main/LICENSE).
+
+## Deployment (Cloudflare Pages)
+
+The UI is a static Next.js export (`out/`) and the REST API lives in `functions/` (Cloudflare Pages Functions). Pushes to `main` deploy via `.github/workflows/deploy.yml`, which needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets.
+
+Local preview: `npm run cf:dev` (serves on http://localhost:8788).
+

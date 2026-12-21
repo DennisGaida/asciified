@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useContext, useEffect, useState } from "react";
-import { IApiFonts } from "./types";
+import { SUPPORTED_FONTS } from "./constants";
 
 interface ProviderInterface {
   fonts: string[];
@@ -14,20 +14,9 @@ const FontsProvider = ({ children }: any): any => {
   const [fontsLoaded, setFontsLoaded] = useState<boolean>(false);
 
   useEffect(() => {
-    const getFonts = async () => {
-      const response = await fetch("/api/v2/fonts");
-      if (!response.ok) {
-        const message = `An error has occured: ${response.status}`;
-        throw new Error(message);
-      }
-      const data = (await response.json()) as IApiFonts;
-
-      // There are problem with the 'Fraktur' font when converting to image
-      setFonts(() => data.fonts.splice(data.fonts.indexOf("Fraktur")));
-      setFontsLoaded(true);
-    };
-
-    getFonts();
+    // There are problem with the 'Fraktur' font when converting to image
+    setFonts(SUPPORTED_FONTS.slice(SUPPORTED_FONTS.indexOf("Fraktur")));
+    setFontsLoaded(true);
   }, []);
 
   return (
