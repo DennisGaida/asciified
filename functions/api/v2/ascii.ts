@@ -1,6 +1,8 @@
 import figlet from "figlet";
 import { FONT_LOADERS } from "../../_fonts.generated";
 
+const MAX_TEXT_LENGTH = 200;
+
 export const onRequestGet = async ({ request }: { request: Request }) => {
   const { searchParams } = new URL(request.url);
   const text = searchParams.get("text");
@@ -8,6 +10,11 @@ export const onRequestGet = async ({ request }: { request: Request }) => {
 
   if (!text) {
     return new Response("Missing 'text' parameter\n", { status: 400 });
+  }
+  if (text.length > MAX_TEXT_LENGTH) {
+    return new Response(`'text' exceeds ${MAX_TEXT_LENGTH} characters\n`, {
+      status: 413,
+    });
   }
 
   const fontName = Object.hasOwn(FONT_LOADERS, requested)
@@ -26,7 +33,10 @@ export const onRequestGet = async ({ request }: { request: Request }) => {
       whitespaceBreak: true,
     });
     return new Response(out, {
-      headers: { "content-type": "text/plain; charset=utf-8" },
+      headers: {
+        "content-type": "text/plain; charset=utf-8",
+        "x-content-type-options": "nosniff",
+      },
     });
   } catch (e) {
     console.error("An error occurred in /api/v2/ascii", e);

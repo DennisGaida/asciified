@@ -135,4 +135,3 @@ logs
 # Generated / Cloudflare
 functions/_fonts.generated.ts
 .wrangler/
-out/

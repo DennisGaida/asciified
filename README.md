@@ -1,71 +1,30 @@
-```
-                             ███   ███     ██████   ███               █████
-                            ░░░   ░░░     ███░░███ ░░░               ░░███
-  ██████    █████   ██████  ████  ████   ░███ ░░░  ████   ██████   ███████
- ░░░░░███  ███░░   ███░░███░░███ ░░███  ███████   ░░███  ███░░███ ███░░███
-  ███████ ░░█████ ░███ ░░░  ░███  ░███ ░░░███░     ░███ ░███████ ░███ ░███
- ███░░███  ░░░░███░███  ███ ░███  ░███   ░███      ░███ ░███░░░  ░███ ░███
-░░████████ ██████ ░░██████  █████ █████  █████     █████░░██████ ░░████████
- ░░░░░░░░ ░░░░░░   ░░░░░░  ░░░░░ ░░░░░  ░░░░░     ░░░░░  ░░░░░░   ░░░░░░░░
-```
-
 # asciified
 
-A simple ASCII Art API with a good-looking Web App.
-
-[![made-with-javascript](https://img.shields.io/badge/Made%20with-JavaScript-1f425f.svg)](https://www.javascript.com)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://github.com/cybersecsi/RAUDI/blob/main/LICENSE)
-
-## Web App
-
-The web app is created using:
-
-- [Next.js](https://nextjs.org/)
-- [Tailwind CSS](https://tailwindcss.com)
-
-And using the following packages:
-
-- [figlet](https://www.npmjs.com/package/figlet)
-- [dom-to-image](https://www.npmjs.com/package/dom-to-image)
-- [react-icons](https://www.npmjs.com/package/react-icons)
-- [use-clipboard-copy](https://www.npmjs.com/package/use-clipboard-copy)
-
-<p align="center">
-  <img src="docs/asciified-webapp.png">
-</p>
-
-In the webapp the user can type something and see the **asciified** version in **every font**. The user can also easily copy the text and, if the text is too long, it gets converted into an image using _dom-to-image_. Anyway it is still copyable.
+A tiny ASCII art API (powered by [figlet](https://www.npmjs.com/package/figlet)) with a static landing page. Runs on Cloudflare Pages: static files in `public/` plus Pages Functions in `functions/`. No frameworks, no external requests.
 
 ## REST API
 
 ### [GET] /api/v2/ascii
 
-#### Parameters
+- **text**: the text to asciify (max 200 characters)
+- **font** (optional): the font, falls back to `Standard`
 
-- **text**: the text to asciifiy
-- **font** (optional): the font
+Returns the asciified text as `text/plain`.
 
-#### Returns
-
-The asciified text.
+```
+curl -sf "https://<host>/api/v2/ascii?text=Example+text&font=ANSI+Shadow"
+```
 
 ### [GET] /api/v2/fonts
 
-#### Parameters
+Returns the list of available fonts as JSON.
 
-None
+## Development & deployment
 
-#### Returns
-
-The list of _available fonts_
+- `npm run dev` generates the font loaders and serves the site with `wrangler pages dev` on http://localhost:8788.
+- `npm run build` generates `functions/_fonts.generated.ts` from `scripts/fonts.json`.
+- Pushes to `main` deploy via `.github/workflows/deploy.yml`, which needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets.
 
 ## License
 
-**asciified** is an open-source and free software released under the [GNU GPL v3](https://github.com/thelicato/asciified/blob/main/LICENSE).
-
-## Deployment (Cloudflare Pages)
-
-The UI is a static Next.js export (`out/`) and the REST API lives in `functions/` (Cloudflare Pages Functions). Pushes to `main` deploy via `.github/workflows/deploy.yml`, which needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets.
-
-Local preview: `npm run cf:dev` (serves on http://localhost:8788).
-
+Released under the [GNU GPL v3](LICENSE).

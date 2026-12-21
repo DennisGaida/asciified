@@ -1,4 +1,4 @@
-export const SUPPORTED_FONTS = [
+[
   "1Row",
   "3-D",
   "3D Diagonal",
@@ -27,7 +27,6 @@ export const SUPPORTED_FONTS = [
   "Alphabet",
   "Arrows",
   "Avatar",
-  "B1FF",
   "B1FF",
   "Banner",
   "Banner3-D",
@@ -215,7 +214,6 @@ export const SUPPORTED_FONTS = [
   "Reverse",
   "Roman",
   "Rot13",
-  "Rot13",
   "Rotated",
   "Rounded",
   "Rowan Cap",
@@ -289,5 +287,5 @@ export const SUPPORTED_FONTS = [
   "Weird",
   "Wet Letter",
   "Whimsy",
-  "Wow",
-];
+  "Wow"
+]

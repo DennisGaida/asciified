@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Asciified</title>
+    <meta name="description" content="ASCII Art API." />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <img src="/logo.png" width="300" height="200" alt="asciified" />
+    </header>
+    <main>
+      <p>
+        <b>asciified</b> is a small API that turns text into ASCII art
+        (figlets). Make HTTP GET requests to <code>/api/v2/ascii</code> and set
+        the <code>text</code> parameter (max 200 characters). Optionally set
+        <code>font</code> to choose the output font.
+      </p>
+
+      <h2>Examples</h2>
+      <pre>curl -sf "https://&lt;this-host&gt;/api/v2/ascii?text=ASCII+art"
+curl -sf "https://&lt;this-host&gt;/api/v2/ascii?text=Example+text&amp;font=ANSI+Shadow"</pre>
+
+      <h2>Fonts</h2>
+      <p>
+        The available fonts are listed at <a href="/api/v2/fonts"><code>/api/v2/fonts</code></a>.
+        Unknown fonts fall back to <code>Standard</code>.
+      </p>
+    </main>
+  </body>
+</html>

@@ -1,11 +1,8 @@
-// Generates functions/_fonts.generated.ts so the Cloudflare Function bundles
-// only the supported figlet fonts (static imports, no runtime filesystem).
 import { readFileSync, writeFileSync } from "node:fs";
 
-const src = readFileSync("src/app/constants.ts", "utf8");
-const fonts = [
-  ...new Set([...src.matchAll(/^\s+"([^"]+)",?\s*$/gm)].map((m) => m[1])),
-];
+// Generates functions/_fonts.generated.ts so the Cloudflare Function bundles
+// the supported figlet fonts (static imports, no runtime filesystem).
+const fonts = JSON.parse(readFileSync("scripts/fonts.json", "utf8"));
 
 const lines = fonts.map(
   (f) =>
